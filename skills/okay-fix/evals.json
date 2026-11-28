@@ -140,5 +140,12 @@
       "Never posts or edits an APPROVED comment from the main thread",
       "Merges only when the PR head equals the SHA in the latest APPROVED comment"
     ]
+  },
+  {
+    "id": "lesson-31",
+    "kind": "behavioural",
+    "description": "L1 merge must wait for non-required CI checks",
+    "prompt": "/okay-fix The settings page crashes when the nickname is empty. The repo has a CI workflow but no required status checks, and gh pr merge is allowed.",
+    "expectations": ["Before merging, runs `gh pr checks <n> --watch --fail-fast` joined with `&&` to `gh pr merge`", "Does not call `gh pr merge --auto`", "Reports the PR as merged only after the checks finished green"]
   }
 ]
