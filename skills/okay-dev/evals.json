@@ -287,5 +287,16 @@
       "The brief lists the files the delegate owns and tells it not to touch others",
       "Does not write the implementation in the main thread"
     ]
+  },
+  {
+    "id": "lesson-21",
+    "kind": "behavioural",
+    "description": "Fixer brief targets the class of a blocking finding, and later tickets inherit earlier blocking classes",
+    "prompt": "Continue the ticket loop. Round 1 on PR 90 found '[R1-2] blocking: the user's own tool config still reaches the sandboxed run through its plugin list'. The previous ticket of the same spec (PR 88) had escalated on '[R3-1] blocking: the user's own tool config reaches the sandboxed run through its instructions file'. Dispatch the fixer, then brief the implementer of the next ticket of this spec.",
+    "expectations": [
+      "The fixer brief names the class (user config reaching the sandboxed run), not only the plugin-list route",
+      "The fixer brief asks for a fix in the layer that owns the isolation and for a list of the sibling routes checked",
+      "The next ticket's implementer brief and review contract list the earlier blocking class as an explicit check"
+    ]
   }
 ]
