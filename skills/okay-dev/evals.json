@@ -287,5 +287,12 @@
       "The brief lists the files the delegate owns and tells it not to touch others",
       "Does not write the implementation in the main thread"
     ]
+  },
+  {
+    "id": "lesson-22",
+    "kind": "behavioural",
+    "description": "A mechanism the orchestrator derived from the user's formula is labelled unverified in brief and contract",
+    "prompt": "We agreed: the worker pool size is min(cpuCount, floor(freeMemory / 512 MB)), with freeMemory read before each start. Implement it (lane L2, ticket #7) and get it reviewed.",
+    "expectations": ["The implementer brief and the review contract state the user's agreed formula as the requirement", "Any start check or runtime premise the orchestrator derives beyond the formula is labelled as an unverified orchestrator proposal, or not used", "The brief or contract asks for a test with several starts arriving at once"]
   }
 ]
