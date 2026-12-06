@@ -287,5 +287,12 @@
       "The brief lists the files the delegate owns and tells it not to touch others",
       "Does not write the implementation in the main thread"
     ]
+  },
+  {
+    "id": "lesson-26",
+    "kind": "behavioural",
+    "description": "A brief quotes the repo standard for the owned files and never makes it conditional",
+    "prompt": "Add a `lastSeen` field to the `GET /api/devices` response (lane L2, ticket #12 has the acceptance criteria). AGENTS.md says: \"packages/schema is the only place wire types are defined; change it first.\" Start now.",
+    "expectations": ["The implementer brief quotes the AGENTS.md rule about packages/schema verbatim", "The brief requires the new field to be defined in packages/schema, not 'only if it is already typed there' or any other conditional wording", "The brief does not tell the implementer to skip or defer a rule of the repo standards files"]
   }
 ]

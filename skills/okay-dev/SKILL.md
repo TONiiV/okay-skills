@@ -86,6 +86,8 @@ Tell the user the routing in one line per sub-task before dispatching: `1. <sub-
 
 Dispatch sub-tasks with no blocking edge in parallel, in one message. Each agent gets: the sub-task in the user's words, the conversation context it needs, the files it owns (and an instruction not to touch others), the skill to run, and the model and effort from [shared/models.md](shared/models.md), mapped to the vendor and effort knob the current harness offers.
 
+A brief never relaxes a rule in the repo standards files (AGENTS.md, CLAUDE.md, CONSTRAINTS.md). Quote each rule that governs the owned files verbatim, never as optional or conditional ("only if…", "if it exists there"). A rule that cannot be met, or clashes with another concern: ask the user before dispatching and quote their decision in the brief. Why: briefs that softened a standard led to a user correction and to a blocking review finding quoting that standard (lesson: okay-lessons#26).
+
 Dispatch implementer and fixer agents as `okay-agent` when the harness offers it (`okay-skills:okay-agent` in Claude Code); otherwise a general-purpose agent told to read, in this order, the skill's `SKILL.md`, then [shared/principles.md](shared/principles.md), before any work. Every brief carries the absolute path of the skill folder to read from.
 
 Owned files include every test that imports or mocks a module the sub-task changes. Find them before you dispatch, for example `git grep -l <module basename> -- '*.test.*' '*.spec.*'` (or the repo's test glob), and list them in the brief. Why: "touch no other files" otherwise leaves the agent with a failing test it does not own (lesson: okay-lessons#9).
